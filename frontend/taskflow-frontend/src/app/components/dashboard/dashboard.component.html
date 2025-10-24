@@ -1,0 +1,102 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <h1>TaskFlow</h1>
+    <div class="user-info">
+      <span>Hola, {{ user?.firstName }}</span>
+      <button (click)="logout()" class="btn-logout">Cerrar Sesión</button>
+    </div>
+  </header>
+
+  <div class="dashboard-content">
+    <div class="task-form-section">
+      <h2>Crear Nueva Tarea</h2>
+      <form [formGroup]="taskForm" (ngSubmit)="createTask()" class="task-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="title">Título</label>
+            <input type="text" id="title" formControlName="title" placeholder="Título de la tarea">
+          </div>
+          <div class="form-group">
+            <label for="priority">Prioridad</label>
+            <select id="priority" formControlName="priority">
+              <option value="baja">Baja</option>
+              <option value="media">Media</option>
+              <option value="alta">Alta</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="description">Descripción</label>
+          <textarea id="description" formControlName="description" placeholder="Descripción de la tarea"></textarea>
+        </div>
+        <button type="submit" [disabled]="taskForm.invalid" class="btn-primary">Crear Tarea</button>
+      </form>
+    </div>
+
+    <div class="filters-section">
+      <h3>Filtrar por estado:</h3>
+      <div class="filter-buttons">
+        <button (click)="filterTasks('todas')" [class.active]="currentFilter === 'todas'">Todas</button>
+        <button (click)="filterTasks('por_hacer')" [class.active]="currentFilter === 'por_hacer'">Por Hacer</button>
+        <button (click)="filterTasks('en_progreso')" [class.active]="currentFilter === 'en_progreso'">En Progreso</button>
+        <button (click)="filterTasks('completada')" [class.active]="currentFilter === 'completada'">Completadas</button>
+      </div>
+    </div>
+
+    <div class="board-section">
+      <div class="board-columns">
+        <div class="board-column">
+          <h3>Por Hacer</h3>
+          <div class="task-list">
+            <div *ngFor="let task of getTasksByStatus('por_hacer')" class="task-card" [ngClass]="getPriorityClass(task.priority)">
+              <div class="task-header">
+                <h4>{{ task.title }}</h4>
+                <span class="priority-badge">{{ task.priority }}</span>
+              </div>
+              <p>{{ task.description }}</p>
+              <div class="task-actions">
+                <button (click)="updateTaskStatus(task, 'en_progreso')" class="btn-secondary">Mover a En Progreso</button>
+                <button (click)="deleteTask(task.id)" class="btn-danger">Eliminar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="board-column">
+          <h3>En Progreso</h3>
+          <div class="task-list">
+            <div *ngFor="let task of getTasksByStatus('en_progreso')" class="task-card" [ngClass]="getPriorityClass(task.priority)">
+              <div class="task-header">
+                <h4>{{ task.title }}</h4>
+                <span class="priority-badge">{{ task.priority }}</span>
+              </div>
+              <p>{{ task.description }}</p>
+              <div class="task-actions">
+                <button (click)="updateTaskStatus(task, 'por_hacer')" class="btn-secondary">Volver a Por Hacer</button>
+                <button (click)="updateTaskStatus(task, 'completada')" class="btn-success">Completar</button>
+                <button (click)="deleteTask(task.id)" class="btn-danger">Eliminar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="board-column">
+          <h3>Completadas</h3>
+          <div class="task-list">
+            <div *ngFor="let task of getTasksByStatus('completada')" class="task-card completed" [ngClass]="getPriorityClass(task.priority)">
+              <div class="task-header">
+                <h4>{{ task.title }}</h4>
+                <span class="priority-badge">{{ task.priority }}</span>
+              </div>
+              <p>{{ task.description }}</p>
+              <div class="task-actions">
+                <button (click)="updateTaskStatus(task, 'en_progreso')" class="btn-secondary">Mover a En Progreso</button>
+                <button (click)="deleteTask(task.id)" class="btn-danger">Eliminar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

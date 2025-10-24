@@ -31,7 +31,7 @@ Aplicación web full-stack para gestionar tareas personales con tablero tipo Kan
 
 ### 1. Clonar repositorio
 ```bash
-git clone <url-repositorio>
+git clone https://github.com/djrocerk/Prueba-tecnica-TaskFlow.git
 cd taskflow-app
 ```
 
